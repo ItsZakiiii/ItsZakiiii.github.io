@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zakariye Samatar Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Zakariye Samatar</h1>
+<p>Computer Science Graduate Student | Software Engineer | Game Developer</p>
+</header>
+
+<section>
+<h2>About</h2>
+<p>Computer Science graduate student at California State University, Fullerton with a strong foundation in software engineering, full-stack web development, artificial intelligence, and game development. Experienced in designing and building applications using Python, JavaScript, C++, React, Node.js, and Swift, with hands-on experience developing web applications, AI-powered tools, and mobile applications. Passionate about solving complex problems, learning new technologies, and building scalable, user-focused software. Seeking opportunities to contribute to collaborative engineering teams while continuing to grow as a software developer.</p>
+</section>
+
+<section>
+<h2>Education</h2>
+<p>California State University, Fullerton</p>
+<p>B.S. Computer Science | Master's Degree in Progress | GPA 3.33</p>
+</section>
+
+<section>
+<h2>Skills</h2>
+<ul>
+<li>Python, C, C++, C#, Java, Lua, SQL, HTML, CSS</li>
+<li>React.js, Node.js, Socket.io, Tailwind CSS</li>
+<li>MongoDB, Firebase, MySQL</li>
+<li>Git, REST APIs, Agile, OOP</li>
+</ul>
+</section>
+
+<section>
+<h2>Projects</h2>
+
+<div class="project-tabs">
+  <div class="project-buttons">
+    <button class="project-tab active" data-target="project-1">Travel App</button>
+    <button class="project-tab" data-target="project-2">Scraper ChatBot</button>
+    <button class="project-tab" data-target="project-3">Book Website</button>
+    <button class="project-tab" data-target="project-4">Connect 4</button>
+    <button class="project-tab" data-target="project-5">Color Simulator</button>
+  </div>
+
+  <div class="project-panels">
+    <div id="project-1" class="project-panel active">
+      <img src="images/project3.png" alt="Travel itinerary app project screenshot">
+      <h3>iOS Travel Itinerary App</h3>
+      <p>SwiftUI travel planner with MongoDB integration, airline APIs, authentication, and maps.</p>
+    </div>
+
+    <div id="project-2" class="project-panel">
+      <img src="images/project2.png" alt="Scraper ChatBot project screenshot">
+      <h3>Scraper ChatBot Including Frontend Website</h3>
+      <p>AI chatbot that scrapes online information about movies and games and presents it through a web interface.</p>
+    </div>
+
+    <div id="project-3" class="project-panel">
+      <img src="images/project4.png" alt="Book reservation website project screenshot">
+      <h3>Public Book Reservation Website</h3>
+      <p>MERN application deployed across multiple virtual machines using Vagrant.</p>
+    </div>
+
+    <div id="project-4" class="project-panel">
+      <div class="project-runtime-card">
+        <button class="project-runtime-link" type="button" data-launch-game="connect4">Launch Connect 4 application</button>
+      </div>
+      <h3>Connect 4 With AI Computer Opponent</h3>
+      <p>Python/Pygame application featuring minimax and alpha-beta pruning with adjustable AI difficulty.</p>
+    </div>
+
+    <div id="project-5" class="project-panel">
+      <div class="project-runtime-card">
+        <button class="project-runtime-link" type="button" data-launch-game="colorsimulator">Launch Color Simulator application</button>
+      </div>
+      <h3>Color Simulator</h3>
+      <p>Python/Tkinter arcade-style game where the player survives by dodging bouncing colored circles.</p>
+    </div>
+  </div>
+</div>
+
+</section>
+
+<section>
+<h2>Experience</h2>
+<h3>Freelance Web Designer</h3>
+<p>Designed and developed responsive websites using HTML, CSS, and JavaScript.</p>
+
+<h3>Indie Game Development</h3>
+<p>Contributing to backend systems, UI implementation, and animation development.</p>
+</section>
+
+<section>
+<h2>Contact</h2>
+<p>Email: zakismtr@gmail.com</p>
+<p>GitHub: github.com/ItsZakiiii</p>
+<p>LinkedIn: linkedin.com/in/zakariye-samatar-40581019</p>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const tabs = document.querySelectorAll('.project-tab');
+    const panels = document.querySelectorAll('.project-panel');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(button => button.classList.remove('active'));
+        panels.forEach(panel => panel.classList.remove('active'));
+
+        tab.classList.add('active');
+        const target = document.getElementById(tab.dataset.target);
+        if (target) {
+          target.classList.add('active');
+        }
+      });
+    });
+
+    document.querySelectorAll('[data-launch-game]').forEach(button => {
+      button.addEventListener('click', async () => {
+        const gameKey = button.dataset.launchGame;
+        const runtimeBase = 'http://127.0.0.1:5000';
+        const originalText = button.textContent;
+        button.textContent = 'Launching...';
+        button.disabled = true;
+
+        try {
+          const response = await fetch(`${runtimeBase}/start/${gameKey}`, { method: 'POST' });
+          const data = await response.json();
+          if (data.status === 'started') {
+            button.textContent = 'Application launched';
+          } else {
+            button.textContent = 'Launch failed';
+          }
+        } catch (error) {
+          button.textContent = 'Launch failed';
+        }
+
+        window.setTimeout(() => {
+          button.textContent = originalText;
+          button.disabled = false;
+        }, 1800);
+      });
+    });
+  });
+</script>
+</body>
+</html>

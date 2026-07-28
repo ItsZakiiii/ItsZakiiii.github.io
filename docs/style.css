@@ -1,0 +1,18 @@
+
+body{font-family:Arial,sans-serif;background:#111;color:#fff;max-width:1200px;margin:auto;padding:20px;line-height:1.6}
+header{text-align:center;padding:40px 0}
+h1,h2,h3{color:#ff004f}
+section{margin:40px 0}
+.project-tabs{border:1px solid #333;border-radius:12px;overflow:hidden;background:#141414}
+.project-buttons{display:flex;flex-wrap:wrap;border-bottom:1px solid #333;background:#181818}
+.project-tab{flex:1 1 auto;padding:14px 18px;background:transparent;color:#ccc;border:none;cursor:pointer;font-size:16px;transition:background .2s,color .2s;text-align:center}
+.project-tab:hover{background:#222;color:#fff}
+.project-tab.active{background:#ff004f;color:#fff}
+.project-panels{padding:24px}
+.project-panel{display:none}
+.project-panel.active{display:block}
+.project-panel img{width:100%;max-width:100%;height:auto;display:block;margin-bottom:18px;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.project-runtime-card{margin-bottom:18px;border-radius:12px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.4);background:#0f172a;border:1px solid #334155;padding:16px}
+.project-runtime-link{display:inline-block;padding:10px 12px;background:#ff004f;color:#fff;text-decoration:none;font-weight:700;border-radius:999px}
+.project-panel h3{margin:0 0 12px}
+.project-panel p{margin:0;max-width:760px}
