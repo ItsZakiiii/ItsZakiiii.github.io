@@ -49,7 +49,9 @@
     <div id="project-1" class="project-panel active">
       <img src="images/project3.png" alt="Travel itinerary app project screenshot">
       <h3>iOS Travel Itinerary App</h3>
-      <p>SwiftUI travel planner with MongoDB integration, airline APIs, authentication, and maps.</p>
+      <p>Itinerary is an iOS SwiftUI app that helps travelers plan trips by searching and saving flights, discovering hotels and restaurants, and scheduling itinerary events. Users can browse flight options by country, add flights to a saved itinerary, view prices and times, and place events on a calendar to coordinate travel, check ins and dining. The home screen offers quick search and navigation cards for Flights Foods Hotels and Scheduler.
+
+The frontend uses SwiftUI with an MVVM pattern: ContentView FlightView CountrySelectionView and ItineraryView bind to a shared FlightDataModel injected as an EnvironmentObject so the UI updates reactively. FlightAPI fetches remote flight data via URLSession and decodes JSON into Flight models. Local persistence is handled by FlightStorage using UserDefaults: FlightDataModel encodes savedFlights to JSON and writes them on change and loads them on init so saved itineraries persist across launches. The application connects to a databse hosted by firebase in order to handle backend functionalities such as saved data linked to user accounts.</p>
     </div>
 
     <div id="project-2" class="project-panel">
