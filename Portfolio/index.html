@@ -1,156 +1,177 @@
-﻿<!DOCTYPE html>
-<html>
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Zakariye Samatar Portfolio</title>
+<meta name="description" content="Portfolio of Zakariye Samatar, Computer Science graduate student: web, mobile, AI and game projects.">
+<title>Zakariye Samatar | Portfolio</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-<h1>Zakariye Samatar</h1>
-<p>Computer Science Graduate Student | Software Engineer | Game Developer</p>
+<nav>
+  <a class="brand" href="#top">ZS</a>
+  <div>
+    <a href="#about">About</a><a href="#projects">Projects</a><a href="#play">Play</a><a href="#experience">Experience</a><a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<header id="top">
+  <p class="eyebrow">Computer Science Graduate Student · CSU Fullerton</p>
+  <h1>Zakariye Samatar</h1>
+  <p class="lead">I build web apps, mobile apps, AI tools and games.</p>
+  <p class="actions">
+    <a class="btn" href="#projects">View projects</a>
+    <a class="btn ghost" href="https://github.com/ItsZakiiii">GitHub</a>
+    <a class="btn ghost" href="https://linkedin.com/in/zakariye-samatar-40581019">LinkedIn</a>
+  </p>
 </header>
 
-<section>
-<h2>About</h2>
-<p>Computer Science graduate student at California State University, Fullerton with a strong foundation in software engineering, full-stack web development, artificial intelligence, and game development. Experienced in designing and building applications using Python, JavaScript, C++, React, Node.js, and Swift, with hands-on experience developing web applications, AI-powered tools, and mobile applications. Passionate about solving complex problems, learning new technologies, and building scalable, user-focused software. Seeking opportunities to contribute to collaborative engineering teams while continuing to grow as a software developer.</p>
-</section>
-
-<section>
-<h2>Education</h2>
-<p>California State University, Fullerton</p>
-<p>B.S. Computer Science | Master's Degree in Progress | GPA 3.33</p>
-</section>
-
-<section>
-<h2>Skills</h2>
-<ul>
-<li>Python, C, C++, C#, Java, Lua, SQL, HTML, CSS</li>
-<li>React.js, Node.js, Socket.io, Tailwind CSS</li>
-<li>MongoDB, Firebase, MySQL</li>
-<li>Git, REST APIs, Agile, OOP</li>
-</ul>
-</section>
-
-<section>
-<h2>Projects</h2>
-
-<div class="project-tabs">
-  <div class="project-buttons">
-    <button class="project-tab active" data-target="project-1">Travel App</button>
-    <button class="project-tab" data-target="project-2">Scraper ChatBot</button>
-    <button class="project-tab" data-target="project-3">Book Website</button>
-    <button class="project-tab" data-target="project-4">Connect 4</button>
-    <button class="project-tab" data-target="project-5">Color Simulator</button>
+<main>
+<section id="about">
+  <h2>About</h2>
+  <p>I'm a Computer Science graduate student at California State University, Fullerton with a foundation in software engineering, full-stack web development, artificial intelligence and game development. I work mainly in Python, JavaScript and C++, and have built projects with React, Node.js and SwiftUI.</p>
+  <p>I enjoy solving hard problems and building user-focused software, and I'm looking for opportunities to contribute to a collaborative engineering team.</p>
+  <div class="edu">
+    <h3>California State University, Fullerton</h3>
+    <p>B.S. Computer Science · Master's degree in progress · GPA 3.33</p>
+    <p class="muted">Coursework: Software Development, Data Structures, Cloud Computing, Artificial Intelligence, Web Development</p>
   </div>
+</section>
 
-  <div class="project-panels">
-    <div id="project-1" class="project-panel active">
-      <img src="images/project3.png" alt="Travel itinerary app project screenshot">
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="grid three">
+    <div class="card"><h3>Languages</h3><ul class="tags"><li>Python</li><li>JavaScript</li><li>C</li><li>C++</li><li>C#</li><li>Java</li><li>Swift</li><li>Lua</li><li>SQL</li><li>HTML</li><li>CSS</li></ul></div>
+    <div class="card"><h3>Web &amp; Mobile</h3><ul class="tags"><li>React.js</li><li>Node.js</li><li>Socket.io</li><li>Tailwind CSS</li><li>SwiftUI</li><li>REST APIs</li></ul></div>
+    <div class="card"><h3>Databases</h3><ul class="tags"><li>MongoDB</li><li>Firebase</li><li>MySQL</li></ul></div>
+    <div class="card"><h3>Tools</h3><ul class="tags"><li>Git</li><li>Vagrant</li><li>VS Code</li><li>Visual Studio</li><li>PyCharm</li></ul></div>
+    <div class="card"><h3>Game Development</h3><ul class="tags"><li>Unity</li><li>Unreal Engine</li><li>Pygame</li><li>Tkinter</li></ul></div>
+    <div class="card"><h3>Practices</h3><ul class="tags"><li>OOP</li><li>Agile (Scrum)</li><li>Waterfall</li></ul></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+
+  <article class="card feature">
+    <img src="images/project3.png" alt="Travel itinerary app: home, saved flights and scheduler screens">
+    <div>
       <h3>iOS Travel Itinerary App</h3>
-      <p>Itinerary is an iOS SwiftUI app that helps travelers plan trips by searching and saving flights, discovering hotels and restaurants, and scheduling itinerary events. Users can browse flight options by country, add flights to a saved itinerary, view prices and times, and place events on a calendar to coordinate travel, check ins and dining. The home screen offers quick search and navigation cards for Flights Foods Hotels and Scheduler.
-
-
-The frontend uses SwiftUI with an MVVM pattern: ContentView FlightView CountrySelectionView and ItineraryView bind to a shared FlightDataModel injected as an EnvironmentObject so the UI updates reactively. FlightAPI fetches remote flight data via URLSession and decodes JSON into Flight models. Local persistence is handled by FlightStorage using UserDefaults: FlightDataModel encodes savedFlights to JSON and writes them on change and loads them on init so saved itineraries persist across launches.</p>
+      <p>A SwiftUI app for planning trips: search and save flights, discover hotels and restaurants, and schedule events on a calendar.</p>
+      <ul>
+        <li>MVVM architecture with a shared data model injected as an EnvironmentObject</li>
+        <li>Flight data fetched with URLSession and decoded from JSON</li>
+        <li>Saved itineraries persist locally with UserDefaults</li>
+        <li>Firebase backend for data linked to user accounts</li>
+      </ul>
+      <ul class="tags"><li>Swift</li><li>SwiftUI</li><li>Firebase</li></ul>
     </div>
+  </article>
 
-    <div id="project-2" class="project-panel">
-      <img src="images/project2.png" alt="Scraper ChatBot project screenshot">
-      <h3>Scraper ChatBot Including Frontend Website</h3>
-      <p>AI chatbot that scrapes online information about movies and games and presents it through a web interface.</p>
+  <article class="card feature">
+    <img src="images/project4.png" alt="Chapter Cheese: welcome page and book reservation form">
+    <div>
+      <h3>Chapter Cheese: Book Reservation Site</h3>
+      <p>A community book reservation system built on the MERN stack and deployed across multiple virtual machines with Vagrant.</p>
+      <ul>
+        <li>Browse books and see how many copies can be reserved</li>
+        <li>Reserve a book and view active reservations</li>
+        <li>Light and dark display modes</li>
+      </ul>
+      <ul class="tags"><li>MongoDB</li><li>Express</li><li>React</li><li>Node.js</li><li>Vagrant</li></ul>
     </div>
+  </article>
 
-    <div id="project-3" class="project-panel">
-      <img src="images/project4.png" alt="Book reservation website project screenshot">
-      <h3>Public Book Reservation Website</h3>
-      <p>Chapter Cheese is a web-based book reservation platform that allows library patrons to browse available books, submit reservations, and view active reservations. It provides a modern, user-friendly interface with dark mode support and real-time availability status.
-
-
-The project uses a three-tier architecture deployed via Vagrant/VirtualBox. The Frontend Flask app serves dynamic HTML templates and communicates with the DatabaseAPI backend via HTTP requests to fetch books and submit reservations. The DatabaseAPI manages a SQLite database containing book records and reservation data, exposing endpoints like GET /list?count=10 (retrieve books) and GET /request?bookid=...&username=... (process reservations). The Storage component provides additional data persistence, while dump.sql enables database initialization. This separation ensures scalability and maintainability across independent system components.</p>
+  <article class="card feature">
+    <img src="images/project2.png" alt="Game Info Chatbot interface answering two sample queries">
+    <div>
+      <h3>Game Info Chatbot</h3>
+        <p>A web chatbot that looks up a game by title and replies with its description, Steam review summary, approximate current player count and source links, gathered from public web pages.</p>
+      <ul>
+        <li>FastAPI backend with endpoints for chatting, viewing history and clearing it</li>
+        <li>Scrapes Steam and SteamCharts with Requests and BeautifulSoup</li>
+        <li>Falls back to a DuckDuckGo search when Steam has no match</li>
+        <li>Single-page chat interface built with HTML, CSS and JavaScript</li>
+      </ul>
+      <ul class="tags"><li>Python</li><li>FastAPI</li><li>BeautifulSoup</li><li>JavaScript</li><li>Web scraping</li></ul>
+      <p class="muted"><small>Screenshot shows made-up games as sample data.</small></p>
     </div>
+  </article>
 
-    <div id="project-4" class="project-panel">
-      <div class="project-runtime-card">
-        <button class="project-runtime-link" type="button" data-launch-game="connect4">Launch Connect 4 application</button>
-      </div>
-      <h3>Connect 4 With AI Computer Opponent</h3>
-      <p>Python/Pygame application featuring minimax and alpha-beta pruning with adjustable AI difficulty.</p>
-    </div>
-
-    <div id="project-5" class="project-panel">
-      <div class="project-runtime-card">
-        <button class="project-runtime-link" type="button" data-launch-game="colorsimulator">Launch Color Simulator application</button>
-      </div>
+  <div class="grid three">
+    <article class="card">
+      <h3>Connect 4 with AI Opponent</h3>
+      <p>Two-player or versus-computer Connect 4, with a minimax opponent and three difficulty levels.</p>
+      <ul class="tags"><li>Python</li><li>Pygame</li><li>Minimax</li></ul>
+      <a class="more" href="#connect4">Play in browser →</a>
+    </article>
+    <article class="card">
       <h3>Color Simulator</h3>
-      <p>Python/Tkinter arcade-style game where the player survives by dodging bouncing colored circles.</p>
+      <p>An arcade survival game: dodge bouncing circles with adjustable count, speed and size.</p>
+      <ul class="tags"><li>Python</li><li>Tkinter</li><li>Collision physics</li></ul>
+      <a class="more" href="#dodger">Play in browser →</a>
+    </article>
+  </div>
+</section>
+
+<section id="play">
+  <h2>Play</h2>
+  <p class="muted">JavaScript versions of my Python games. No install needed.</p>
+  <div class="grid two">
+    <div class="card game" id="connect4">
+      <h3>Connect 4</h3>
+      <div class="controls">
+        <label>Mode <select id="c4-mode"><option value="ai">Versus AI</option><option value="local">Two players</option></select></label>
+        <label>Difficulty <select id="c4-depth"><option value="2">Easy</option><option value="4" selected>Medium</option><option value="6">Hard</option></select></label>
+        <button class="btn" id="c4-new">New game</button>
+      </div>
+      <p id="c4-status" aria-live="polite"></p>
+      <div id="c4-board"></div>
+    </div>
+    <div class="card game" id="dodger">
+      <h3>Color Simulator</h3>
+      <div class="controls">
+        <label>Balls <input type="range" id="d-count" min="5" max="60" value="20"></label>
+        <label>Speed <input type="range" id="d-speed" min="1" max="12" value="4"></label>
+        <label>Min size <input type="range" id="d-min" min="5" max="40" value="15"></label>
+        <label>Max size <input type="range" id="d-max" min="10" max="80" value="35"></label>
+        <button class="btn" id="d-start">Start</button>
+      </div>
+      <p id="d-status" aria-live="polite">Move with WASD or arrow keys, or drag on the board.</p>
+      <canvas id="d-canvas" width="800" height="800" aria-label="Color Simulator game board"></canvas>
     </div>
   </div>
-</div>
-
 </section>
 
-<section>
-<h2>Experience</h2>
-<h3>Freelance Web Designer</h3>
-<p>Designed and developed responsive websites using HTML, CSS, and JavaScript.</p>
-
-<h3>Indie Game Development</h3>
-<p>Contributing to backend systems, UI implementation, and animation development.</p>
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="card">
+    <h3>Freelance Web Designer</h3>
+    <ul>
+      <li>Designed and developed a responsive website for a small business using HTML, CSS and JavaScript.</li>
+      <li>Delivered a clean site with clear business information and contact functionality.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>Indie Game Developer</h3>
+    <ul>
+      <li>Collaborating on an indie game in Lua with an Agile-inspired development cycle.</li>
+      <li>Contributing to backend framework design, asset and animation development, and UI implementation.</li>
+    </ul>
+  </div>
 </section>
 
-<section>
-<h2>Contact</h2>
-<p>Email: zakismtr@gmail.com</p>
-<p>GitHub: github.com/ItsZakiiii</p>
-<p>LinkedIn: linkedin.com/in/zakariye-samatar-40581019</p>
+<section id="contact">
+  <h2>Contact</h2>
+  <p>I'm open to software engineering opportunities.</p>
+  <p class="actions">
+    <a class="btn" href="mailto:zakismtr@gmail.com">zakismtr@gmail.com</a>
+    <a class="btn ghost" href="https://github.com/ItsZakiiii">GitHub</a>
+    <a class="btn ghost" href="https://linkedin.com/in/zakariye-samatar-40581019">LinkedIn</a>
+  </p>
 </section>
-
-<script>
-  document.addEventListener('DOMContentLoaded', function() {
-    const tabs = document.querySelectorAll('.project-tab');
-    const panels = document.querySelectorAll('.project-panel');
-
-    tabs.forEach(tab => {
-      tab.addEventListener('click', () => {
-        tabs.forEach(button => button.classList.remove('active'));
-        panels.forEach(panel => panel.classList.remove('active'));
-
-        tab.classList.add('active');
-        const target = document.getElementById(tab.dataset.target);
-        if (target) {
-          target.classList.add('active');
-        }
-      });
-    });
-
-    document.querySelectorAll('[data-launch-game]').forEach(button => {
-      button.addEventListener('click', async () => {
-        const gameKey = button.dataset.launchGame;
-        const runtimeBase = 'http://127.0.0.1:5000';
-        const originalText = button.textContent;
-        button.textContent = 'Launching...';
-        button.disabled = true;
-
-        try {
-          const response = await fetch(`${runtimeBase}/start/${gameKey}`, { method: 'POST' });
-          const data = await response.json();
-          if (data.status === 'started') {
-            button.textContent = 'Application launched';
-          } else {
-            button.textContent = 'Launch failed';
-          }
-        } catch (error) {
-          button.textContent = 'Launch failed';
-        }
-
-        window.setTimeout(() => {
-          button.textContent = originalText;
-          button.disabled = false;
-        }, 1800);
-      });
-    });
-  });
-</script>
+</main>
+<footer>© 2026 Zakariye Samatar</footer>
+<script src="games.js"></script>
 </body>
 </html>
